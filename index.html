@@ -81,7 +81,7 @@
         <div>
           <h2 class="text-sm font-bold text-amber-950">Solicitud de Despacho Directo de Granja</h2>
           <p class="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
-            Completa tus datos de entrega, indica los kilos que deseas en los cortes disponibles y genera tu solicitud de despacho directa a nuestro WhatsApp. Precios expresados en <strong>Divisas ($ USD)</strong>.
+            Completa tus datos de entrega, indica los kilos que deseas en los cortes disponibles y genera tu solicitud de despacho directa a nuestro WhatsApp. Precios expresados en <strong>Divisas</strong>, calculados a <strong>tasa BCV Euro (€) del día de pago</strong>.
           </p>
         </div>
       </div>
@@ -233,19 +233,22 @@
     </p>
   </footer>
 
-  <!-- BARRA FLOTANTE INFERIOR DE TOTAL EN DIVISAS ($ USD) -->
+  <!-- BARRA FLOTANTE INFERIOR DE TOTAL EN DIVISAS (TASA BCV EURO) -->
   <div id="barra-total" class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-30">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div>
         <p class="text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
           Total Estimado (<span id="resumen-kilos">0.00</span> kg)
         </p>
         <p class="text-xl sm:text-2xl font-extrabold text-[#7a1c2e] leading-none mt-0.5">
-          $ <span id="resumen-total">0.00</span> <span class="text-xs font-semibold text-stone-500">USD</span>
+          $ <span id="resumen-total">0.00</span> <span class="text-xs font-semibold text-stone-500">Divisas</span>
+        </p>
+        <p class="text-[10px] text-stone-500 font-medium mt-0.5">
+          Calculado a tasa BCV Euro (€) del día de pago
         </p>
       </div>
       <button onclick="generarComprobante()" 
-        class="bg-[#7a1c2e] hover:bg-[#5c1624] active:scale-[0.99] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+        class="bg-[#7a1c2e] hover:bg-[#5c1624] active:scale-[0.99] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 shrink-0">
         <span>Totalizar Pedido</span>
         <span>→</span>
       </button>
@@ -305,9 +308,14 @@
           </table>
         </div>
 
-        <p class="text-[11px] text-stone-500 text-center">
-          El peso exacto final se confirma al momento del pesaje de las piezas empacadas antes del despacho.
-        </p>
+        <div class="bg-amber-50/90 border border-amber-200/80 rounded-xl p-2.5 text-center space-y-1">
+          <p class="text-[11px] font-semibold text-amber-950">
+            💱 Precios calculados a tasa BCV Euro (€) del día de pago.
+          </p>
+          <p class="text-[11px] text-stone-600">
+            El peso exacto final se confirma al momento del pesaje de las piezas empacadas antes del despacho.
+          </p>
+        </div>
       </div>
 
       <!-- Acciones -->
@@ -402,7 +410,7 @@
     };
 
     // CATÁLOGO DE CORTES:
-    // - precio: valor en divisas ($ USD) por kilo
+    // - precio: valor en divisas por kilo (calculado a tasa BCV Euro del día de pago)
     // - disponible: true = se muestra al cliente | false = oculto en este beneficio
     const PRODUCTOS_BASE = [
       { id: "chuleton", nombre: "Chuletón", descripcion: "Corte grueso y jugoso, ideal para parrilla o plancha.", precio: 7.00, disponible: true },
@@ -703,8 +711,7 @@
           </tr>
         `;
 
-        lineasWhatsApp += `▪ *${item.nombre}*: ${kg.toFixed(2)} kg x $${item.precio.toFixed(2)} = *$${sub.toFixed(2)}*
-`;
+        lineasWhatsApp += `▪ *${item.nombre}*: ${kg.toFixed(2)} kg x $${item.precio.toFixed(2)} = *$${sub.toFixed(2)}*\n`;
       });
 
       document.getElementById("recibo-items").innerHTML = filasHTML;
@@ -723,7 +730,8 @@
 🥩 *DETALLE DEL PEDIDO:*
 ${lineasWhatsApp}
 ⚖️ *Peso Total Estimado:* ${totalKg.toFixed(2)} kg
-💵 *TOTAL EN DIVISAS:* *$${totalUsd.toFixed(2)} USD*
+💵 *TOTAL EN DIVISAS:* *$${totalUsd.toFixed(2)}*
+💱 _Precios calculados a tasa BCV Euro (€) del día de pago._
 
 _Solicitud generada desde el catálogo digital de Agropecuaria Alabastro._`;
 
